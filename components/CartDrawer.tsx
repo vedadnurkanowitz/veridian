@@ -2,7 +2,9 @@
 import { X, Minus, Plus, ShoppingBag } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
+import { useAuth } from "@/context/AuthContext";
 
 export default function CartDrawer() {
   const {
@@ -13,6 +15,17 @@ export default function CartDrawer() {
     updateQuantity,
     cartTotal,
   } = useCart();
+  const { isAuthenticated } = useAuth();
+  const router = useRouter();
+
+  const handleCheckout = () => {
+    toggleCart();
+    if (isAuthenticated) {
+      router.push("/checkout");
+    } else {
+      router.push("/login?redirect=/checkout");
+    }
+  };
 
   return (
     <AnimatePresence>
@@ -128,7 +141,10 @@ export default function CartDrawer() {
                 <p className="text-xs opacity-50 text-center">
                   Shipping & taxes calculated at checkout
                 </p>
-                <button className="w-full btn btn-primary py-4 text-sm uppercase tracking-widest">
+                <button
+                  onClick={handleCheckout}
+                  className="w-full btn btn-primary py-4 text-sm uppercase tracking-widest"
+                >
                   Checkout
                 </button>
               </div>

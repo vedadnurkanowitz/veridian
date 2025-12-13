@@ -10,39 +10,39 @@ const products = [
     id: 1,
     name: "Pure Moringa Oil",
     price: 32.0,
-    image: "/product-1.png", // detailed placeholders
+    image: "/assets/moringa-pure-oil.png", // detailed placeholders
     tag: "Best Seller",
   },
   {
     id: 2,
     name: "Moringa Facial Mist",
     price: 24.0,
-    image: "/product-2.png",
+    image: "/assets/moringa-facial-mist.png",
     tag: "New",
   },
   {
     id: 3,
     name: "Body Butter",
     price: 45.0,
-    image: "/product-3.png",
+    image: "/assets/moringa-body-butter.png",
   },
   {
     id: 4,
     name: "Exfoliating Scrub",
     price: 28.0,
-    image: "/product-4.png",
+    image: "/assets/exfoliating-scrub.png",
   },
   {
     id: 5,
     name: "Hair Serum",
     price: 38.0,
-    image: "/product-5.png",
+    image: "/assets/moringa-hair-serum.png",
   },
   {
     id: 6,
     name: "Lip Balm",
     price: 12.0,
-    image: "/product-6.png",
+    image: "/assets/moringa-lip-balm.png",
   },
 ];
 
@@ -83,7 +83,12 @@ export default function ShopPage() {
 
                 {/* Placeholder for Product Image */}
                 <div className="absolute inset-0 flex items-center justify-center text-[var(--color-primary)]/20">
-                  <ShoppingBag size={48} strokeWidth={1} />
+                  <Image
+                    src={product.image}
+                    alt={product.name}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-105 cursor-pointer"
+                  />
                 </div>
 
                 {product.tag && (

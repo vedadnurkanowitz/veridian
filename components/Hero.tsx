@@ -50,7 +50,7 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="relative"
         >
-          <div className="relative aspect-[4/5] w-full max-w-lg mx-auto group bg-[#f3f0e7]">
+          <div className="relative aspect-[1/1] w-full mx-auto group bg-[#f3f0e7]">
             {/* Using the reference image as the main visual for now */}
             <Image
               src="/hero-background.png"

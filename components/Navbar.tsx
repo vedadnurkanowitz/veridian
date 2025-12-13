@@ -1,17 +1,27 @@
 "use client";
 import { useState } from "react";
-import { ShoppingBag, Menu, Search, X, ChevronRight, Leaf } from "lucide-react";
+import {
+  ShoppingBag,
+  Menu,
+  Search,
+  X,
+  ChevronRight,
+  Leaf,
+  User,
+} from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import CartDrawer from "./CartDrawer";
 import SearchOverlay from "./SearchOverlay";
 
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
+import { useAuth } from "@/context/AuthContext";
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const { toggleCart, cartCount } = useCart();
+  const { isAuthenticated } = useAuth();
 
   const menuItems = [
     { name: "Shop", href: "/shop" },
@@ -75,6 +85,13 @@ export default function Navbar() {
           >
             <Search className="w-5 h-5" />
           </button>
+
+          <Link
+            href={isAuthenticated ? "/profile" : "/login"}
+            className="p-1 hover:scale-110 transition-transform"
+          >
+            <User className="w-5 h-5" />
+          </Link>
 
           <button
             onClick={toggleCart}

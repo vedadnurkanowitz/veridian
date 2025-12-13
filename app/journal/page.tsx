@@ -2,45 +2,8 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Calendar } from "lucide-react";
-
-const articles = [
-  {
-    id: 1,
-    title: "The Miracle Tree: Why Moringa is a Superfood for Skin",
-    excerpt:
-      "Discover the ancient secrets of Moringa Oleifera and how its rich antioxidant profile can transform your skincare routine.",
-    date: "Oct 12, 2024",
-    category: "Ingredients",
-    readTime: "5 min read",
-  },
-  {
-    id: 2,
-    title: "Morning Routine for Glowing, Hydrated Skin",
-    excerpt:
-      "A step-by-step guide to starting your day right, featuring our signature facial mist and serum combo.",
-    date: "Sep 28, 2024",
-    category: "Rituals",
-    readTime: "4 min read",
-  },
-  {
-    id: 3,
-    title: "Sustainability: From Farm to Bottle",
-    excerpt:
-      "We take you behind the scenes to show how we ethically source our ingredients and support local farming communities.",
-    date: "Sep 15, 2024",
-    category: "Impact",
-    readTime: "6 min read",
-  },
-  {
-    id: 4,
-    title: "Understanding Facial Oils vs. Serums",
-    excerpt:
-      "Confused about the difference? We break down when and how to use oils and serums for maximum benefit.",
-    date: "Aug 30, 2024",
-    category: "Education",
-    readTime: "3 min read",
-  },
-];
+import { articles } from "@/lib/articles";
+import Link from "next/link";
 
 export default function JournalPage() {
   return (
@@ -89,16 +52,21 @@ export default function JournalPage() {
 
                 {/* Content */}
                 <div className="order-1 md:order-2 space-y-4">
-                  <h2 className="text-2xl md:text-3xl font-[family-name:var(--font-heading)] text-[var(--color-primary)] group-hover:text-[var(--color-secondary)] transition-colors cursor-pointer">
-                    {article.title}
-                  </h2>
+                  <Link href={`/journal/${article.slug}`}>
+                    <h2 className="text-2xl md:text-3xl font-[family-name:var(--font-heading)] text-[var(--color-primary)] group-hover:text-[var(--color-secondary)] transition-colors cursor-pointer">
+                      {article.title}
+                    </h2>
+                  </Link>
                   <p className="text-[var(--color-primary)]/70 leading-relaxed">
                     {article.excerpt}
                   </p>
-                  <button className="flex items-center gap-2 text-[var(--color-primary)] font-medium group/btn pt-2">
+                  <Link
+                    href={`/journal/${article.slug}`}
+                    className="flex items-center gap-2 text-[var(--color-primary)] font-medium group/btn pt-2 w-fit"
+                  >
                     Read Article
                     <ArrowUpRight className="w-4 h-4 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
-                  </button>
+                  </Link>
                 </div>
               </div>
             </motion.article>
