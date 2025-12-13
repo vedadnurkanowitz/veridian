@@ -48,9 +48,6 @@ export default function Navbar() {
             <div className="bg-[var(--color-primary)] p-1.5 rounded-tl-xl rounded-br-xl group-hover:rounded-xl transition-all duration-300">
               <Leaf className="w-4 h-4 text-[#F3F0E7]" fill="currentColor" />
             </div>
-            {/* <span className="font-[family-name:var(--font-heading)] font-bold text-xl text-[var(--color-primary)] tracking-tight group-hover:opacity-80 transition-opacity">
-              VERIDIAN
-            </span> */}
           </Link>
         </div>
 
@@ -60,9 +57,7 @@ export default function Navbar() {
               className="w-5 h-5 text-[var(--color-primary)]"
               fill="currentColor"
             />
-            <h1 className="font-[family-name:var(--font-heading)] font-bold text-xl text-[var(--color-primary)] tracking-tight">
-              VERIDIAN
-            </h1>
+            <h1 className="font-[family-name:var(--font-heading)] font-bold text-xl text-[var(--color-primary)] tracking-tight"></h1>
           </Link>
           <div className="hidden md:flex gap-8 text-[var(--color-primary)] font-medium text-sm tracking-wide">
             {menuItems.map((item) => (
@@ -141,9 +136,6 @@ export default function Navbar() {
                       fill="currentColor"
                     />
                   </div>
-                  {/* <span className="font-[family-name:var(--font-heading)] font-bold text-2xl text-[var(--color-primary)] tracking-tight">
-                    VERIDIAN
-                  </span> */}
                 </div>
                 <button
                   onClick={() => setIsMenuOpen(false)}
